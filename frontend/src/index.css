@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+:root {
+  color: #f5efe6;
+  background:
+    radial-gradient(circle at top, rgba(255, 173, 96, 0.16), transparent 32%),
+    radial-gradient(circle at 20% 20%, rgba(67, 134, 255, 0.18), transparent 24%),
+    linear-gradient(180deg, #09090f 0%, #11111a 52%, #07070b 100%);
+  color-scheme: dark;
+  font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: transparent;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 72px 72px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.2));
+  opacity: 0.6;
+}
+
+.pixel-sprite {
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  display: block;
+  width: 32px;
+  height: 32px;
+  background-size: auto;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.45));
+}
+
+.sprite-lg {
+  transform-origin: center;
+}
+
+.sprite-map {
+  transform-origin: center;
+}
+
+.map-entity {
+  transition: left 0.18s ease-out, top 0.18s ease-out, opacity 0.18s ease-out, filter 0.18s ease-out, box-shadow 0.18s ease-out;
+  will-change: left, top, opacity, filter;
+}
+
+.map-entity-active {
+  filter: drop-shadow(0 14px 24px rgba(251, 191, 36, 0.28));
+}
+
+/* src/index.css */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+.animate-shake {
+  animation: shake 0.2s ease-in-out 0s 2;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.attack-forward {
+  transform: translateX(50px);
+  transition: transform 0.2s ease-out;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 35px rgba(255, 255, 255, 0.18);
+  }
+}
+
+@keyframes heal-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.85);
+  }
+
+  40% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.06);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heal-glow {
+  0% {
+    box-shadow: 0 0 0 rgba(74, 222, 128, 0);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  50% {
+    box-shadow: 0 0 28px rgba(74, 222, 128, 0.35);
+    border-color: rgba(74, 222, 128, 0.75);
+  }
+
+  100% {
+    box-shadow: 0 0 0 rgba(74, 222, 128, 0);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.animate-floaty {
+  animation: floaty 4s ease-in-out infinite;
+}
+
+.animate-rise-in {
+  animation: rise-in 0.34s ease-out both;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+.animate-heal-pop {
+  animation: heal-pop 0.35s ease-out both;
+}
+
+.animate-heal-glow {
+  animation: heal-glow 0.42s ease-out;
+}
+
+.battle-panel {
+  background:
+    linear-gradient(180deg, rgba(16, 18, 30, 0.96), rgba(9, 10, 18, 0.92)),
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.06), transparent 34%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.55);
+}
+
+.move-chip {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
