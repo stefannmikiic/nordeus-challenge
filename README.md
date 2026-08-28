@@ -575,21 +575,6 @@ npm run build
 # Generiše dist/ direktorijum sa static fajlovima
 ```
 
-### Deployment
-
-Frontend statički fajlovi iz `dist/` direktorijuma mogu biti servrani sa:
-- GitHub Pages
-- Vercel
-- Netlify
-- Apache/Nginx
-
-Backend može biti deployovan na:
-- Heroku
-- Railway
-- Render
-- DigitalOcean
-- AWS
-
 ---
 
 ## 📄 Licenca
@@ -606,9 +591,3 @@ Za pitanja ili probleme:
 3. Pokrenite `npm run lint` za proveru grešaka
 
 ---
-
-**Verzija**: 1.0.0  
-**Poslednja Ažuriranja**: April 2026  
-**Autor**: Nordeus Challenge Team
-"# nordeus-challenge" 
-"# nordeus-challenge" 
